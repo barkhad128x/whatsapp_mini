@@ -1,32 +1,31 @@
-# Fly.io Configuration for WhatsApp Mini Bot
-# Replace `app` with your own unique Fly.io app name if needed.
+# fly.toml app configuration file generated for whatsapp-mini on 2026-12-02T20:46:22Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
-app = "whatsapp-mini-bot"
-primary_region = "fra"
+app = 'whatsapp-mini'
+primary_region = 'iad'
 
 [build]
-
 [env]
-  NODE_ENV = "production"
-  PORT = "8080"
-  BAILEYS_LOG_LEVEL = "silent"
-  SESSION_DIR = "/data/sessions"
+  BAILEYS_LOG_LEVEL = 'silent'
+  NODE_ENV = 'production'
+  PORT = '8080'
+  SESSION_DIR = '/data/sessions'
+
+[[mounts]]
+  source = 'whatsapp_sessions'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
-  processes = ["app"]
+  processes = ['app']
 
 [[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
+  memory = '256mb'
+  cpu_kind = 'shared'
   cpus = 1
-
-# Persistent volume for WhatsApp Baileys auth sessions.
-# Create once on Fly.io with: fly volumes create whatsapp_sessions --size 1 --region fra
-[[mounts]]
-  source = "whatsapp_sessions"
-  destination = "/data"
