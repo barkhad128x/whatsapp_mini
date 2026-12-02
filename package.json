@@ -1,0 +1,28 @@
+{
+  "name": "whatsapp-mini-bot-pairing",
+  "version": "1.0.0",
+  "description": "WhatsApp Mini Bot Pairing Page & Node.js Baileys Backend with 4-server support and .vv View Once handler",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:logs": "pm2 logs whatsapp-mini-bot"
+  },
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "pairing-code",
+    "view-once",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.16",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pino": "^9.6.0"
+  }
+}

@@ -1,0 +1,794 @@
+/* ==========================================================================
+   WhatsApp Mini Bot Pairing Page - Stylesheet
+   Dark Navy / Slate Theme with WhatsApp Green Accents
+   ========================================================================== */
+
+:root {
+  --bg-deep: #050811;
+  --bg-navy: #0a1020;
+  --card-bg: rgba(14, 21, 39, 0.94);
+  --card-border: rgba(100, 130, 220, 0.22);
+  --input-bg: #11192e;
+  --input-border: rgba(120, 145, 200, 0.24);
+  --input-focus: #25d366;
+
+  --text-primary: #f3f6fc;
+  --text-secondary: #9aa7c2;
+  --text-muted: #6c7a99;
+
+  --wa-green: #25d366;
+  --wa-green-bright: #2fe676;
+  --wa-green-dark: #15803d;
+  --wa-green-surface: rgba(16, 62, 42, 0.42);
+  --wa-green-border: rgba(37, 211, 102, 0.36);
+
+  --accent-blue: #3b82f6;
+  --accent-blue-soft: rgba(59, 130, 246, 0.14);
+
+  --radius-card: 22px;
+  --radius-control: 12px;
+  --radius-badge: 10px;
+  --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(37, 211, 102, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(37, 211, 102, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.25) 0%, transparent 55%),
+    linear-gradient(160deg, #050811 0%, #091022 50%, #060b16 100%);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 96px 16px 40px;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Background Decorative Watermarks & Glows
+   ========================================================================== */
+
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-wa-watermark {
+  position: absolute;
+  color: rgba(37, 211, 102, 0.16);
+  filter: drop-shadow(0 0 24px rgba(37, 211, 102, 0.22));
+}
+
+.bg-wa-watermark--left {
+  width: 170px;
+  height: 170px;
+  left: -36px;
+  top: 32%;
+  transform: rotate(-12deg);
+}
+
+.bg-wa-watermark--right {
+  width: 210px;
+  height: 210px;
+  right: -46px;
+  bottom: 10%;
+  transform: rotate(10deg);
+}
+
+.bg-curve {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(37, 211, 102, 0.14);
+}
+
+.bg-curve--top-right {
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  right: -140px;
+  box-shadow: inset 0 0 60px rgba(37, 211, 102, 0.08);
+}
+
+.bg-curve--bottom-left {
+  width: 380px;
+  height: 380px;
+  bottom: -180px;
+  left: -140px;
+  box-shadow: inset 0 0 60px rgba(37, 211, 102, 0.08);
+}
+
+/* ==========================================================================
+   Main Card & Robot Header
+   ========================================================================== */
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 472px;
+  margin: auto 0;
+}
+
+.pairing-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  padding: 78px 26px 26px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 0 40px rgba(37, 211, 102, 0.05);
+  backdrop-filter: blur(16px);
+}
+
+/* Robot Mascot positioned cleanly at the top center of the card */
+.robot-stage {
+  position: absolute;
+  top: -72px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 700px;
+  z-index: 3;
+}
+
+.robot-mascot {
+  position: relative;
+  width: 156px;
+  height: 136px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  animation: robotFloat 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.65));
+  transition: transform var(--transition);
+}
+
+.robot-mascot:hover {
+  transform: scale(1.05);
+}
+
+.robot-mascot:focus-visible {
+  outline: 2px solid var(--wa-green);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* Waving Arm Animation */
+.robot-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: robotWave 2.2s ease-in-out infinite;
+}
+
+.robot-mascot.is-waving .robot-wave-arm,
+.robot-mascot:hover .robot-wave-arm {
+  animation: robotWave 0.65s ease-in-out 3;
+}
+
+@keyframes robotWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(18deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(18deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes robotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Greeting Speech Bubble (placed cleanly below robot, never clipped at top) */
+.robot-greeting-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.robot-greeting {
+  position: relative;
+  background: rgba(15, 28, 52, 0.96);
+  border: 1px solid rgba(37, 211, 102, 0.42);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 16px rgba(37, 211, 102, 0.14);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+}
+
+.robot-greeting.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.robot-greeting.is-hidden {
+  display: none;
+}
+
+.robot-greeting::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent rgba(37, 211, 102, 0.42) transparent;
+}
+
+.greeting-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  box-shadow: 0 0 8px var(--wa-green);
+  flex-shrink: 0;
+}
+
+.greeting-sound-btn {
+  background: rgba(37, 211, 102, 0.14);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  color: var(--wa-green-bright);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.greeting-sound-btn:hover {
+  background: rgba(37, 211, 102, 0.28);
+  transform: scale(1.06);
+}
+
+.greeting-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.greeting-close-btn:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Title & Divider
+   ========================================================================== */
+
+.card-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.card-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.card-title__brand {
+  color: #ffffff;
+}
+
+.card-title__highlight {
+  color: var(--wa-green-bright);
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.glow-divider {
+  height: 1px;
+  width: 100%;
+  margin-top: 18px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(37, 211, 102, 0.55) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(37, 211, 102, 0.35);
+}
+
+/* ==========================================================================
+   Form Rows (Icon Badge + Outlined Control with Top-Border Label)
+   ========================================================================== */
+
+.pairing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.field-icon-badge {
+  width: 44px;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: var(--radius-badge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.field-icon-badge--blue {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.22), rgba(15, 23, 42, 0.9));
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #4f9cff;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.16);
+}
+
+.field-icon-badge--green {
+  background: linear-gradient(145deg, rgba(37, 211, 102, 0.18), rgba(15, 23, 42, 0.9));
+  border-color: rgba(37, 211, 102, 0.28);
+  color: var(--wa-green-bright);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.14);
+}
+
+.field-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-box {
+  position: relative;
+}
+
+.input-box__label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  padding: 0 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: #0e1629;
+  border-radius: 4px;
+  z-index: 2;
+  letter-spacing: 0.01em;
+}
+
+.control {
+  width: 100%;
+  height: 46px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0 14px;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.control::placeholder {
+  color: var(--text-muted);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.14);
+  background: #131d36;
+}
+
+.control:-webkit-autofill,
+.control:-webkit-autofill:hover,
+.control:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.control--select {
+  appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+
+.field-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.field-hint__icon {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: #fb7185;
+  display: none;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   Generate Pair Code Button
+   ========================================================================== */
+
+.btn-generate {
+  width: 100%;
+  height: 48px;
+  margin-top: 2px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: linear-gradient(90deg, #22c55e 0%, #2ef07a 55%, #25d366 100%);
+  color: #05160c;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow:
+    0 8px 24px rgba(37, 211, 102, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.btn-generate:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 12px 30px rgba(37, 211, 102, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+}
+
+.btn-generate:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-generate:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.btn-generate .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(5, 22, 12, 0.25);
+  border-top-color: #05160c;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+  display: none;
+}
+
+.btn-generate.is-loading .spinner {
+  display: inline-block;
+}
+
+.btn-generate.is-loading .bolt-icon {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Your Pairing Code Box
+   ========================================================================== */
+
+.pairing-result {
+  position: relative;
+  margin-top: 20px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(16, 62, 42, 0.52), rgba(11, 35, 32, 0.65));
+  border: 1px solid var(--wa-green-border);
+  border-radius: 14px;
+  padding: 14px 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 0 24px rgba(37, 211, 102, 0.08);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.pairing-result__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.status-check-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--wa-green-bright);
+  color: #052010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.45);
+}
+
+.pairing-result__meta {
+  min-width: 0;
+}
+
+.pairing-result__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #c5ebd4;
+  margin-bottom: 3px;
+}
+
+.pairing-result__code {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1.15;
+  word-break: break-all;
+}
+
+.btn-copy {
+  background: rgba(10, 28, 22, 0.75);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  color: #e9fbf0;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn-copy:hover {
+  background: rgba(37, 211, 102, 0.18);
+  border-color: var(--wa-green-bright);
+}
+
+.btn-copy:active {
+  transform: scale(0.97);
+}
+
+/* "Copied!" overlapping pill badge */
+.copied-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  transform: translateX(-50%) translateY(4px) scale(0.9);
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #ffffff;
+  border: 1px solid rgba(134, 239, 172, 0.45);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(37, 211, 102, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.copied-badge.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   How to Link Section
+   ========================================================================== */
+
+.how-to-link {
+  background: rgba(16, 24, 44, 0.75);
+  border: 1px solid rgba(100, 130, 210, 0.18);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.how-to-link__content {
+  flex: 1;
+  min-width: 0;
+  z-index: 1;
+}
+
+.how-to-link__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-bottom: 12px;
+}
+
+.how-to-link__steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.how-to-link__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #cdd7eb;
+  line-height: 1.35;
+}
+
+.step-num {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+}
+
+.how-to-link__illustration {
+  width: 96px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(4px);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  body {
+    padding: 88px 12px 28px;
+  }
+
+  .pairing-card {
+    padding: 72px 18px 20px;
+    border-radius: 18px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+
+  .robot-greeting {
+    font-size: 0.74rem;
+    padding: 6px 11px;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .pairing-result {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn-copy {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pairing-result__code {
+    font-size: 1.38rem;
+  }
+
+  .how-to-link {
+    padding: 14px;
+  }
+
+  .how-to-link__illustration {
+    width: 78px;
+  }
+}

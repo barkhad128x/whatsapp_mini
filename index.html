@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Mini Bot — Pairing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Decorative Background Layer -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-curve bg-curve--top-right"></div>
+    <div class="bg-curve bg-curve--bottom-left"></div>
+
+    <!-- Left WhatsApp Watermark -->
+    <svg class="bg-wa-watermark bg-wa-watermark--left" viewBox="0 0 64 64" fill="none">
+      <path
+        d="M32 8C18.7 8 8 18.7 8 32c0 4.6 1.3 8.9 3.6 12.6L8 56l11.8-3.4C23.4 54.8 27.6 56 32 56c13.3 0 24-10.7 24-24S45.3 8 32 8Z"
+        stroke="currentColor"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M24.2 22.8c-.5-1.1-1-1.1-1.5-1.1h-1.3c-.5 0-1.2.2-1.8.9-.6.7-2.4 2.3-2.4 5.6s2.4 6.5 2.8 7c.3.5 4.7 7.5 11.6 10.2 5.7 2.2 6.9 1.8 8.1 1.7 1.2-.1 4-1.6 4.6-3.2.6-1.6.6-2.9.4-3.2-.2-.3-.6-.5-1.3-.8-.7-.3-4-2-4.6-2.2-.6-.2-1.1-.3-1.5.3-.5.7-1.7 2.2-2.1 2.6-.4.5-.8.5-1.5.2-.7-.3-2.9-1.1-5.5-3.4-2-1.8-3.4-4-3.8-4.7-.4-.7 0-1.1.3-1.4.3-.3.7-.8 1-1.2.3-.4.4-.7.6-1.1.2-.5.1-.9-.1-1.2-.2-.3-1.5-3.7-2.1-5.1Z"
+        fill="currentColor"
+        opacity="0.7"
+      />
+    </svg>
+
+    <!-- Right WhatsApp Watermark -->
+    <svg class="bg-wa-watermark bg-wa-watermark--right" viewBox="0 0 64 64" fill="none">
+      <path
+        d="M32 8C18.7 8 8 18.7 8 32c0 4.6 1.3 8.9 3.6 12.6L8 56l11.8-3.4C23.4 54.8 27.6 56 32 56c13.3 0 24-10.7 24-24S45.3 8 32 8Z"
+        stroke="currentColor"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M24.2 22.8c-.5-1.1-1-1.1-1.5-1.1h-1.3c-.5 0-1.2.2-1.8.9-.6.7-2.4 2.3-2.4 5.6s2.4 6.5 2.8 7c.3.5 4.7 7.5 11.6 10.2 5.7 2.2 6.9 1.8 8.1 1.7 1.2-.1 4-1.6 4.6-3.2.6-1.6.6-2.9.4-3.2-.2-.3-.6-.5-1.3-.8-.7-.3-4-2-4.6-2.2-.6-.2-1.1-.3-1.5.3-.5.7-1.7 2.2-2.1 2.6-.4.5-.8.5-1.5.2-.7-.3-2.9-1.1-5.5-3.4-2-1.8-3.4-4-3.8-4.7-.4-.7 0-1.1.3-1.4.3-.3.7-.8 1-1.2.3-.4.4-.7.6-1.1.2-.5.1-.9-.1-1.2-.2-.3-1.5-3.7-2.1-5.1Z"
+        fill="currentColor"
+        opacity="0.7"
+      />
+    </svg>
+  </div>
+
+  <main class="page-wrapper">
+    <section class="pairing-card" aria-label="WhatsApp Mini Bot Pairing">
+      <!-- Top 3D Humanoid Robot Mascot -->
+      <div class="robot-stage">
+        <div
+          id="robotMascot"
+          class="robot-mascot is-waving"
+          role="button"
+          tabindex="0"
+          title="Click to wave & toggle greeting"
+          aria-label="WhatsApp Mini Bot 3D humanoid mascot"
+        >
+          <svg viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 3D Ceramic White / Pearl Shell -->
+              <radialGradient id="head3D" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#E8F0FE" />
+                <stop offset="82%" stop-color="#B8CAE6" />
+                <stop offset="100%" stop-color="#7F98BD" />
+              </radialGradient>
+
+              <radialGradient id="torso3D" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="48%" stop-color="#DCE7F8" />
+                <stop offset="85%" stop-color="#A3B9D9" />
+                <stop offset="100%" stop-color="#6B83A8" />
+              </radialGradient>
+
+              <linearGradient id="limb3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="50%" stop-color="#CBD9EE" />
+                <stop offset="100%" stop-color="#7C94B8" />
+              </linearGradient>
+
+              <!-- 3D Metallic Blue Joints & Accents -->
+              <linearGradient id="blueMetal3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#93C5FD" />
+                <stop offset="45%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#1E3A8A" />
+              </linearGradient>
+
+              <!-- 3D Glossy Dark Visor -->
+              <linearGradient id="visor3D" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#1E293B" />
+                <stop offset="45%" stop-color="#091122" />
+                <stop offset="100%" stop-color="#030712" />
+              </linearGradient>
+
+              <!-- 3D Glossy WhatsApp Badge -->
+              <radialGradient id="waLogo3D" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#6EE7B7" />
+                <stop offset="40%" stop-color="#25D366" />
+                <stop offset="100%" stop-color="#128C43" />
+              </radialGradient>
+
+              <!-- Soft 3D Drop & Ambient Shadows -->
+              <filter id="shadow3D" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#020617" flood-opacity="0.55" />
+              </filter>
+
+              <filter id="greenGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Subtle Ambient Floor/Card Glow -->
+            <ellipse cx="90" cy="143" rx="46" ry="7" fill="#020617" opacity="0.55" />
+            <ellipse cx="90" cy="142" rx="34" ry="4.5" fill="#25D366" opacity="0.22" />
+
+            <!-- Humanoid Torso & Shoulders (3D) -->
+            <g filter="url(#shadow3D)">
+              <!-- Neck Joint -->
+              <rect x="79" y="75" width="22" height="14" rx="6" fill="url(#blueMetal3D)" />
+              <rect x="82" y="79" width="16" height="3" rx="1.5" fill="#0F172A" opacity="0.55" />
+
+              <!-- Shoulders & Chest -->
+              <path
+                d="M52 100 C52 87, 66 84, 90 84 C114 84, 128 87, 128 100 L122 132 C120 138, 110 142, 90 142 C70 142, 60 138, 58 132 Z"
+                fill="url(#torso3D)"
+              />
+              <!-- Chest Specular Highlight -->
+              <ellipse cx="82" cy="94" rx="22" ry="5" fill="#FFFFFF" opacity="0.45" />
+
+              <!-- Chest Core Emblem -->
+              <rect x="74" y="96" width="32" height="16" rx="8" fill="#0B1324" stroke="url(#blueMetal3D)" stroke-width="1.5" />
+              <circle cx="90" cy="104" r="4" fill="#2FE676" filter="url(#greenGlow)" />
+
+              <!-- Shoulder Ball Joints -->
+              <circle cx="53" cy="98" r="9.5" fill="url(#blueMetal3D)" />
+              <circle cx="127" cy="98" r="9.5" fill="url(#blueMetal3D)" />
+            </g>
+
+            <!-- Waving Right Arm & Human-like Articulated Hand -->
+            <g class="robot-wave-arm" filter="url(#shadow3D)">
+              <!-- Upper Arm -->
+              <path
+                d="M128 96 C138 92, 145 83, 148 73"
+                stroke="url(#limb3D)"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+              <!-- Elbow Joint -->
+              <circle cx="148" cy="72" r="6" fill="url(#blueMetal3D)" />
+              <!-- Forearm -->
+              <path
+                d="M148 72 C152 61, 152 51, 149 41"
+                stroke="url(#limb3D)"
+                stroke-width="10.5"
+                stroke-linecap="round"
+              />
+              <!-- Wrist Ring -->
+              <ellipse cx="149" cy="41" rx="5" ry="2.5" fill="#2563EB" />
+
+              <!-- Humanoid 3D Waving Hand & Fingers -->
+              <g transform="translate(149, 34) rotate(-8)">
+                <!-- Palm -->
+                <rect x="-7" y="-7" width="14" height="13" rx="6" fill="url(#head3D)" />
+                <!-- Thumb -->
+                <rect x="-11" y="-3" width="6" height="4" rx="2" transform="rotate(-25 -8 -1)" fill="url(#limb3D)" />
+                <!-- 4 Fingers -->
+                <rect x="-6" y="-14" width="3" height="8" rx="1.5" fill="url(#head3D)" />
+                <rect x="-2" y="-16" width="3" height="10" rx="1.5" fill="url(#head3D)" />
+                <rect x="2" y="-15" width="3" height="9" rx="1.5" fill="url(#head3D)" />
+                <rect x="6" y="-12" width="2.8" height="7" rx="1.4" fill="url(#head3D)" />
+              </g>
+
+              <!-- Friendly Wave Motion Arcs -->
+              <path d="M161 24 L167 19" stroke="#25D366" stroke-width="2.5" stroke-linecap="round" filter="url(#greenGlow)" />
+              <path d="M164 34 L172 33" stroke="#25D366" stroke-width="2.5" stroke-linecap="round" filter="url(#greenGlow)" />
+            </g>
+
+            <!-- Left Arm Holding 3D WhatsApp Badge -->
+            <g filter="url(#shadow3D)">
+              <path
+                d="M52 98 C40 105, 38 118, 52 122"
+                stroke="url(#limb3D)"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+              <circle cx="42" cy="112" r="5" fill="url(#blueMetal3D)" />
+              <!-- Left Hand -->
+              <ellipse cx="56" cy="121" rx="7.5" ry="6" fill="url(#head3D)" />
+            </g>
+
+            <!-- 3D WhatsApp Emblem Held in Front -->
+            <g filter="url(#shadow3D)">
+              <path
+                d="M90 101C77.2 101 66.8 110.9 66.8 123.1c0 4 1.15 7.75 3.12 10.95L67.4 144l10.55-2.9c3.45 1.88 7.6 2.9 12.05 2.9 12.8 0 23.2-9.9 23.2-22.1S102.8 101 90 101Z"
+                fill="#FFFFFF"
+              />
+              <path
+                d="M90 104.5C79.2 104.5 70.4 112.8 70.4 123.1c0 3.45 1 6.65 2.75 9.4l-1.8 6.55 6.8-1.85c3.1 1.65 7.35 2.55 11.85 2.55 10.8 0 19.6-8.3 19.6-18.6S100.8 104.5 90 104.5Z"
+                fill="url(#waLogo3D)"
+              />
+              <!-- Gloss Highlight on WA Badge -->
+              <ellipse cx="83" cy="111" rx="9" ry="3.5" transform="rotate(-18 83 111)" fill="#FFFFFF" opacity="0.28" />
+              <path
+                d="M84.1 115.8c-.4-.85-.85-.85-1.25-.85h-1.05c-.4 0-1.05.15-1.6.75-.55.6-2 1.95-2 4.75s2.05 5.5 2.35 5.85c.3.35 3.95 6.3 9.7 8.55 4.8 1.9 5.75 1.5 6.8 1.4 1.05-.1 3.4-1.35 3.85-2.7.45-1.35.45-2.45.3-2.7-.15-.25-.55-.4-1.15-.7-.6-.3-3.4-1.65-3.9-1.85-.5-.2-.9-.25-1.25.25-.35.55-1.45 1.85-1.8 2.2-.35.35-.7.45-1.25.15-.55-.3-2.4-.9-4.65-2.85-1.7-1.55-2.85-3.4-3.2-3.95-.35-.55 0-.9.25-1.15.25-.25.55-.65.85-1 .3-.35.4-.55.55-.95.15-.35.1-.75-.05-1-.15-.25-1.25-3.1-1.75-4.2Z"
+                fill="#FFFFFF"
+              />
+            </g>
+
+            <!-- 3D Humanoid Head (Sculpted Jaw, Cheekbones, Ears, Visor) -->
+            <g filter="url(#shadow3D)">
+              <!-- Antenna / Sensor Crown -->
+              <line x1="90" y1="18" x2="90" y2="8" stroke="url(#blueMetal3D)" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="90" cy="6" r="4.5" fill="#2FE676" filter="url(#greenGlow)" />
+
+              <!-- 3D Ear Headphones -->
+              <rect x="46" y="37" width="11" height="24" rx="5.5" fill="url(#blueMetal3D)" />
+              <rect x="48" y="42" width="3" height="14" rx="1.5" fill="#93C5FD" opacity="0.65" />
+              <rect x="123" y="37" width="11" height="24" rx="5.5" fill="url(#blueMetal3D)" />
+              <rect x="129" y="42" width="3" height="14" rx="1.5" fill="#93C5FD" opacity="0.65" />
+
+              <!-- Humanoid Head Shell -->
+              <path
+                d="M54 38 C54 22, 68 17, 90 17 C112 17, 126 22, 126 38 L125 56 C124 70, 110 79, 90 79 C70 79, 56 70, 55 56 Z"
+                fill="url(#head3D)"
+              />
+              <!-- Top Head Gloss Highlight -->
+              <ellipse cx="83" cy="24" rx="22" ry="4.5" fill="#FFFFFF" opacity="0.7" />
+
+              <!-- 3D Curved Face Visor -->
+              <rect x="61" y="31" width="58" height="34" rx="15" fill="url(#visor3D)" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1.4" />
+              <!-- Glass Reflection Streak -->
+              <path d="M68 36 C78 33, 98 33, 110 36" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Expressive Human-like Glowing Eyes -->
+              <path
+                d="M71 48 C71 42.5, 81 42.5, 81 48"
+                stroke="#2FE676"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                filter="url(#greenGlow)"
+              />
+              <path
+                d="M99 48 C99 42.5, 109 42.5, 109 48"
+                stroke="#2FE676"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                filter="url(#greenGlow)"
+              />
+
+              <!-- Friendly Human-like Smile -->
+              <path
+                d="M82 56 C86 60, 94 60, 98 56"
+                stroke="#60A5FA"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Friendly Robot Greeting (Cleanly below robot, never clipped) -->
+      <div class="robot-greeting-wrap">
+        <div
+          id="robotGreeting"
+          class="robot-greeting"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="greeting-dot" aria-hidden="true"></span>
+          <span id="greetingText">Salaan! Ku soo dhawoow WhatsApp Mini Bot</span>
+          <button
+            type="button"
+            id="greetingSoundBtn"
+            class="greeting-sound-btn"
+            title="Play greeting voice"
+            aria-label="Play greeting voice"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="greetingCloseBtn"
+            class="greeting-close-btn"
+            title="Close greeting"
+            aria-label="Close greeting"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <header class="card-header">
+        <h1 class="card-title">
+          <span class="card-title__brand">WhatsApp</span>
+          <span class="card-title__highlight">Mini Bot</span>
+        </h1>
+        <p class="card-subtitle">Pair your WhatsApp account to start using the bot</p>
+        <div class="glow-divider" aria-hidden="true"></div>
+      </header>
+
+      <!-- Pairing Form -->
+      <form id="pairingForm" class="pairing-form" novalidate>
+        <!-- Select Server -->
+        <div class="field-row">
+          <div class="field-icon-badge field-icon-badge--blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+              <path d="M4 9.5v3c0 1.66 3.58 3 8 3s8-1.34 8-3v-3c-1.72 1.25-4.7 2-8 2s-6.28-.75-8-2Z" />
+              <path d="M4 15.5v3c0 1.66 3.58 3 8 3s8-1.34 8-3v-3c-1.72 1.25-4.7 2-8 2s-6.28-.75-8-2Z" />
+            </svg>
+          </div>
+          <div class="field-main">
+            <div class="input-box">
+              <label for="serverSelect" class="input-box__label">Select Server</label>
+              <select id="serverSelect" name="server" class="control control--select">
+                <option value="server1">Server 1 (Recommended - 0% Load)</option>
+                <option value="server2">Server 2 (Europe - 18% Load)</option>
+                <option value="server3">Server 3 (Middle East - 24% Load)</option>
+                <option value="server4">Server 4 (US East - 31% Load)</option>
+              </select>
+              <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Number -->
+        <div class="field-row">
+          <div class="field-icon-badge field-icon-badge--green" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <div class="field-main">
+            <div class="input-box">
+              <label for="phoneInput" class="input-box__label">WhatsApp Number</label>
+              <input
+                id="phoneInput"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                class="control"
+                placeholder="e.g. 25263xxxxxxx"
+                aria-describedby="phoneHint phoneError"
+              />
+            </div>
+            <p id="phoneHint" class="field-hint">
+              <svg class="field-hint__icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <rect x="11" y="10" width="2" height="7" rx="1" fill="#0e1629" />
+                <circle cx="12" cy="7.5" r="1.2" fill="#0e1629" />
+              </svg>
+              <span>Enter country code without + or spaces</span>
+            </p>
+            <p id="phoneError" class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button type="submit" id="generateBtn" class="btn-generate">
+          <span class="spinner" aria-hidden="true"></span>
+          <svg class="bolt-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+          </svg>
+          <span id="generateBtnText">Generate Pair Code</span>
+        </button>
+      </form>
+
+      <!-- Pairing Code Result Box -->
+      <div id="pairingResult" class="pairing-result" aria-live="polite">
+        <div class="pairing-result__left">
+          <div class="status-check-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div class="pairing-result__meta">
+            <div class="pairing-result__label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" opacity="0.7" />
+              </svg>
+              <span>Your Pairing Code</span>
+            </div>
+            <div id="pairCodeValue" class="pairing-result__code">ABCD-1234</div>
+          </div>
+        </div>
+
+        <button type="button" id="copyCodeBtn" class="btn-copy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Code</span>
+        </button>
+
+        <div id="copiedBadge" class="copied-badge" role="status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Copied!</span>
+        </div>
+      </div>
+
+      <!-- How to Link Section -->
+      <section class="how-to-link" aria-labelledby="howToLinkTitle">
+        <div class="how-to-link__content">
+          <h2 id="howToLinkTitle" class="how-to-link__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <rect x="11" y="10" width="2" height="7" rx="1" fill="#0f172a" />
+              <circle cx="12" cy="7.2" r="1.2" fill="#0f172a" />
+            </svg>
+            <span>How to link</span>
+          </h2>
+          <ol class="how-to-link__steps">
+            <li class="how-to-link__step">
+              <span class="step-num">1</span>
+              <span>Open WhatsApp on your phone.</span>
+            </li>
+            <li class="how-to-link__step">
+              <span class="step-num">2</span>
+              <span>Go to <strong>Linked devices</strong>.</span>
+            </li>
+            <li class="how-to-link__step">
+              <span class="step-num">3</span>
+              <span>Tap <strong>Link with phone number instead</strong>.</span>
+            </li>
+            <li class="how-to-link__step">
+              <span class="step-num">4</span>
+              <span>Enter the code above.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Phone + WhatsApp + Link Illustration -->
+        <div class="how-to-link__illustration" aria-hidden="true">
+          <svg viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Motion rays -->
+            <path d="M12 42 L22 47" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M10 58 L20 58" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Tilted Smartphone -->
+            <g transform="rotate(9 58 64)">
+              <rect x="30" y="16" width="56" height="96" rx="11" fill="#0B1325" stroke="#475569" stroke-width="2" />
+              <rect x="35" y="24" width="46" height="80" rx="6" fill="#060B16" />
+              <rect x="49" y="19" width="18" height="2.5" rx="1.2" fill="#334155" />
+
+              <!-- WhatsApp Circle on Phone Screen -->
+              <circle cx="58" cy="56" r="15" fill="#25D366" />
+              <path
+                d="M53.5 50.6c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.8.1-1.2.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.4c.2.3 2.9 4.6 7.2 6.3 3.5 1.4 4.2 1.1 5 1 .8-.1 2.5-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.4-.3-.8-.5-.4-.2-2.5-1.2-2.9-1.4-.4-.1-.7-.2-.9.2-.3.4-1.1 1.4-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.4-2.9-.3-.4 0-.7.2-.9.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.3-1.3-3.1Z"
+                fill="#FFFFFF"
+              />
+            </g>
+
+            <!-- Blue Chain / Link Icon -->
+            <g transform="translate(68, 84) rotate(-32)">
+              <rect x="0" y="0" width="16" height="9" rx="4.5" stroke="#3B82F6" stroke-width="3" fill="#0B1325" />
+              <rect x="11" y="0" width="16" height="9" rx="4.5" stroke="#60A5FA" stroke-width="3" fill="#0B1325" />
+            </g>
+          </svg>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
