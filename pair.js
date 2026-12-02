@@ -208,6 +208,7 @@ async function startWhatsAppSession(serverId, cleanPhone, { freshPairing = false
     },
   });
 
+  sock.__isConnected = false;
   activeSockets.set(sessionKey, sock);
 
   // Serialize creds saves so 515 reconnect never races with disk writes
@@ -231,6 +232,7 @@ async function startWhatsAppSession(serverId, cleanPhone, { freshPairing = false
     const { connection, lastDisconnect } = update;
 
     if (connection === "open") {
+      sock.__isConnected = true;
       reconnectingSessions.delete(sessionKey);
       console.log(`[${serverId}] WhatsApp connected for ${cleanPhone}`);
 
@@ -250,6 +252,7 @@ async function startWhatsAppSession(serverId, cleanPhone, { freshPairing = false
         }
       }
     } else if (connection === "close") {
+      sock.__isConnected = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
       const reasonMsg = lastDisconnect?.error?.message || "unknown";
       const isLoggedOut = statusCode === DisconnectReason.loggedOut;
@@ -403,7 +406,7 @@ async function createPairingCode(phone, serverInput) {
  * when the Node.js/PM2 server starts up.
  */
 async function restoreExistingSessions() {
-  if (!fs.existsSync(SESSIONS_ROOT)) return;
+  fs.mkdirSync(SESSIONS_ROOT, { recursive: true });
 
   const serverDirs = fs.readdirSync(SESSIONS_ROOT, { withFileTypes: true });
   for (const srvEntry of serverDirs) {

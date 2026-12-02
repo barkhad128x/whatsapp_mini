@@ -26,6 +26,9 @@ const SERVER_TIERS = {
  */
 function isSocketOpen(sock) {
   if (!sock) return false;
+  if (typeof sock.__isConnected === "boolean") {
+    return sock.__isConnected && Boolean(sock.user?.id);
+  }
   if (sock.ws && typeof sock.ws.isOpen === "boolean") {
     return sock.ws.isOpen && Boolean(sock.user?.id);
   }
@@ -225,7 +228,7 @@ function registerVVCommand(sock, options = {}) {
         await safeSendMessage(
           targetJid,
           {
-            text: "ℹ️ Server 1 (Free) wuxuu furaa sawirka iyo codka (voice) View Once ah oo keliya. Video-ga u isticmaal Server 2 ama Server 3.",
+            text: "ℹ️ Server 1 (Free) wuxuu furaa codka (voice) iyo sawirka View Once ah oo keliya. Video-ga u isticmaal Server 2 ama Server 3 (Trial).",
           },
           { quoted: msg }
         );
@@ -248,7 +251,6 @@ function registerVVCommand(sock, options = {}) {
           {
             image: buffer,
             caption: VIEW_ONCE_CAPTION,
-            viewOnce: false,
           },
           { quoted: msg }
         );
@@ -258,7 +260,6 @@ function registerVVCommand(sock, options = {}) {
           {
             video: buffer,
             caption: VIEW_ONCE_CAPTION,
-            viewOnce: false,
           },
           { quoted: msg }
         );
@@ -268,8 +269,7 @@ function registerVVCommand(sock, options = {}) {
           {
             audio: buffer,
             mimetype: media.content.mimetype || "audio/ogg; codecs=opus",
-            ptt: media.content.ptt ?? true,
-            viewOnce: false,
+            ptt: true,
           },
           { quoted: msg }
         );
@@ -315,6 +315,12 @@ function registerVVCommand(sock, options = {}) {
 
           const command = text.split(/\s+/)[0].toLowerCase();
           const targetJid = msg.key.remoteJid;
+
+          if (command === ".vv" || command === ".menu" || command === ".help" || command === ".ping" || command === ".status") {
+            logger.log(
+              `[${serverId}] Command "${command}" from ${targetJid} (fromMe=${Boolean(msg.key.fromMe)})`
+            );
+          }
 
           if (command === ".vv") {
             await handleViewOnceCommand(msg, targetJid);

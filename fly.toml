@@ -1,16 +1,16 @@
-# fly.toml app configuration file generated for whatsapp-mini on 2026-12-02T20:46:22Z
-#
+# fly.toml app configuration file generated for whatsapp-mini
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
 
 app = 'whatsapp-mini'
 primary_region = 'iad'
 
 [build]
+
 [env]
   BAILEYS_LOG_LEVEL = 'silent'
   NODE_ENV = 'production'
   PORT = '8080'
+  SERVER_URL = 'https://whatsapp-mini.fly.dev'
   SESSION_DIR = '/data/sessions'
 
 [[mounts]]

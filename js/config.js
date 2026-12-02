@@ -1,18 +1,14 @@
 /**
  * Frontend API Configuration
  * --------------------------
- * When hosting the frontend separately (e.g. on Vercel), set `API_BASE_URL`
- * to your deployed Fly.io backend URL:
- *   API_BASE_URL: "https://whatsapp-mini-bot.fly.dev"
- *
- * Leave as "" when serving the frontend directly from the Node.js server.
+ * Connected to the live Fly.io backend (`https://whatsapp-mini.fly.dev`).
  */
 window.BOT_CONFIG = {
-  API_BASE_URL: "",
+  API_BASE_URL: "https://whatsapp-mini.fly.dev",
   SERVER_ENDPOINTS: {
-    server1: "",
-    server2: "",
-    server3: "",
-    server4: "",
+    server1: "https://whatsapp-mini.fly.dev",
+    server2: "https://whatsapp-mini.fly.dev",
+    server3: "https://whatsapp-mini.fly.dev",
+    server4: "https://whatsapp-mini.fly.dev",
   },
 };
